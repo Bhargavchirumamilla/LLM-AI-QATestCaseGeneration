@@ -1,0 +1,56 @@
+# Python cache and compiled files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+venv/
+.venv/
+ENV/
+env/
+
+# Local database and logs
+*.log
+db.sqlite3
+
+# Development files
+*.swp
+*.swo
+*.bak
+*.tmp
+
+# Git
+.git/
+.gitignore
+
+# Docker files
+Dockerfile
+docker-compose.yml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE/editor files
+.vscode/
+.idea/
+
+# Output or build artifacts
+dist/
+build/
+
+# Test and coverage artifacts
+.coverage
+coverage.xml
+htmlcov/
+.tox/
+pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Misc
+diagram.json
+*.png
+*.svg

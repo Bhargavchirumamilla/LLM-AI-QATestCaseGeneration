@@ -1,0 +1,82 @@
+{% extends "generator/base_with_sidebar.html" %}
+{% load static %}
+{% block content %}
+<h2 class="text-lg font-bold text-gray-700 mb-4">API Test Assertion Generator</h2>
+<p class="text-gray-600 mb-4">
+    Enter a <b>cURL</b> or <b>Swagger/OpenAPI URL</b> (e.g., https://your-api.com/swagger-ui/index.html or .../v3/api-docs).
+</p>
+<form method="POST">
+    {% csrf_token %}
+    <input type="hidden" name="mode" value="api">
+    <div class="mb-4">
+        <label for="curl-command" class="block text-gray-700 font-medium mb-2">API Input:</label>
+        <textarea id="curl-command" name="curl_command" rows="1" 
+            class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-green-600"
+            placeholder="Paste cURL or Swagger/OpenAPI URL here...">{{ curl_command }}</textarea>
+    </div>
+    <div class="mb-4 flex flex-wrap gap-6 items-center">
+        <span class="text-gray-700 font-medium">Test Case Types:</span>
+        <label class="inline-flex items-center">
+            <input type="checkbox" name="test_case_type" value="positive" class="form-checkbox text-green-600" {% if 'positive' in test_case_types %}checked{% endif %}>
+            <span class="ml-2">Positive</span>
+        </label>
+        <label class="inline-flex items-center">
+            <input type="checkbox" name="test_case_type" value="negative" class="form-checkbox text-green-600" {% if 'negative' in test_case_types %}checked{% endif %}>
+            <span class="ml-2">Negative</span>
+        </label>
+        <label class="inline-flex items-center">
+            <input type="checkbox" name="test_case_type" value="edge" class="form-checkbox text-green-600" {% if 'edge' in test_case_types %}checked{% endif %}>
+            <span class="ml-2">Edge Cases</span>
+        </label>
+    </div>
+    <div>
+        <button type="submit" class="w-full bg-green-600 text-white font-bold py-2 rounded-lg hover:bg-green-700">
+            Generate Test Cases
+        </button>
+    </div>
+</form>
+{% if error_message %}
+<div class="mt-4 bg-red-100 text-red-700 px-4 py-3 rounded-lg shadow-md">
+    <b>Error:</b> {{ error_message }}
+</div>
+{% endif %}
+
+<div class="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+    {% if fetched_openapi_json %}
+    <div class="bg-gray-50 p-4 rounded-lg border border-gray-300 shadow-inner flex flex-col h-[500px] relative">
+        <h2 class="text-lg font-bold text-gray-700 mb-2">Fetched OpenAPI/Swagger JSON:</h2>
+        <button onclick="copyBox('openapi-json-box')" class="absolute top-4 right-4 bg-green-600 text-white font-bold py-1 px-3 rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-400">Copy</button>
+        <pre id="openapi-json-box" class="flex-1 bg-white p-2 rounded-lg border border-gray-200 overflow-auto text-xs" style="max-height: 420px;"></pre>
+        {{ fetched_openapi_json|json_script:"openapi_json_data" }}
+        <script>
+            try {
+                const raw = JSON.parse(document.getElementById('openapi_json_data').textContent);
+                document.getElementById('openapi-json-box').textContent = JSON.stringify(raw, null, 2);
+            } catch (e) {}
+        </script>
+    </div>
+    {% endif %}
+
+    <div class="bg-gray-50 p-4 rounded-lg border border-gray-300 shadow-inner flex flex-col h-[500px] relative">
+        <h2 class="text-lg font-bold text-gray-700 mb-2">Generated REST Assured Code:</h2>
+        <button onclick="copyBox('generated-code-box')" class="absolute top-4 right-4 bg-green-600 text-white font-bold py-1 px-3 rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-400">Copy</button>
+        <pre id="generated-code-box" class="flex-1 bg-white p-2 rounded-lg border border-gray-200 overflow-auto text-xs" style="max-height: 420px;">{{ generated_code }}</pre>
+    </div>
+
+    <div class="bg-gray-50 p-4 rounded-lg border border-gray-300 shadow-inner flex flex-col h-[500px] relative">
+        <h2 class="text-lg font-bold text-gray-700 mb-2">Generated TestNG Assertions:</h2>
+        <button onclick="copyBox('generated-assertions-box')" class="absolute top-4 right-4 bg-green-600 text-white font-bold py-1 px-3 rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-400">Copy</button>
+        <textarea id="generated-assertions-box" class="flex-1 text-xs bg-white p-2 rounded-lg border border-gray-200 overflow-auto w-full h-full focus:outline-none focus:ring-2 focus:ring-green-600" readonly>{{ generated_assertions }}</textarea>
+    </div>
+</div>
+
+{% if plain_english_testcases %}
+<div class="mt-8 w-full">
+    <div class="bg-gray-50 p-4 rounded-lg border border-gray-300 shadow-inner flex flex-col h-[300px] relative">
+        <h2 class="text-lg font-bold text-gray-700 mb-2">Plain English Test Cases:</h2>
+        <button onclick="copyBox('plain-english-box')" class="absolute top-4 right-4 bg-green-600 text-white font-bold py-1 px-3 rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-400">Copy</button>
+        <textarea id="plain-english-box" class="flex-1 text-xs bg-white p-2 rounded-lg border border-gray-200 overflow-auto w-full h-full focus:outline-none focus:ring-2 focus:ring-green-600" readonly>{{ plain_english_testcases }}</textarea>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

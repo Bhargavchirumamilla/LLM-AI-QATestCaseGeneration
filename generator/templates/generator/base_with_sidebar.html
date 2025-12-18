@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Case Generator</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <script src="{% static 'js/scripts.js' %}"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-green-700 text-white flex flex-col items-center py-8 shadow-lg">
+           <div class="mb-4 px-5 py-2 rounded-full bg-green-900 text-green-100 
+            text-base font-extrabold tracking-wider 
+            shadow-lg animate-fade-in">
+    Bhargav, QA
+</div>
+        <h2 class="text-xl font-bold mb-8">Test Case Generator</h2>
+        <nav class="flex flex-col gap-4 w-full px-4">
+            <form method="post" action="{% url 'generate_code' %}">
+                {% csrf_token %}
+                <input type="hidden" name="mode" value="api">
+                <button type="submit" class="block w-full py-2 px-4 rounded-lg text-center font-bold hover:bg-green-600 {% if mode == 'api' %}bg-green-900{% endif %}">
+                    Backend (API)
+                </button>
+            </form>
+            <form method="post" action="{% url 'generate_code' %}">
+                {% csrf_token %}
+                <input type="hidden" name="mode" value="jira">
+                <button type="submit" class="block w-full py-2 px-4 rounded-lg text-center font-bold hover:bg-green-600 {% if mode == 'jira' %}bg-green-900{% endif %}">
+                    Frontend (JIRA)
+                </button>
+            </form>
+        </nav>
+    </aside>
+    <!-- Main Content -->
+    <main class="flex-1 p-8">
+        {% block content %}
+        {% endblock %}
+    </main>
+</body>
+</html>

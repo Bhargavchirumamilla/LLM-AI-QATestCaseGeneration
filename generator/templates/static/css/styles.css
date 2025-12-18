@@ -1,0 +1,23 @@
+.custom-button {
+    background-color: #ff5733;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.custom-button:hover {
+    background-color: #c70039;
+}
+/* Copy Button Styling */
+#copy-assertions-btn {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Text Area Styling */
+textarea#generated-assertions {
+    font-family: 'Courier New', Courier, monospace;
+    line-height: 1.5;
+    background-color: #f9fafb; /* Slightly lighter background */
+    resize: none; /* Disable resize */
+}
