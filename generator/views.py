@@ -326,7 +326,7 @@ class GenerateCodeView(View):
     def generate_assertions_with_llm(self, response_body):
         """Generates assertions using the LLM API."""
         url = "https://api-inference.huggingface.co/models/meta-llama/Meta-Llama-3-8B-Instruct"
-        token = ""
+        
 
         prompt = f"""
         Generate TestNG assertions for the following JSON response:
@@ -471,7 +471,7 @@ class GenerateCodeView(View):
     def generate_plain_english_testcases(self, response_body, testcase_context):
         """Generate plain English test cases using LLM and the selected context."""
         url = "https://api-inference.huggingface.co/models/meta-llama/Meta-Llama-3-8B-Instruct"
-        token = ""
+        
         prompt = f"""
         {testcase_context}\nGiven the following JSON response:\n{response_body}\nWrite the test cases in plain English, one per line.
         """

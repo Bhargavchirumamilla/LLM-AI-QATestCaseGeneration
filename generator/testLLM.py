@@ -2,7 +2,7 @@ import requests
 
 def llm(query):
     url = "https://api-inference.huggingface.co/models/meta-llama/Meta-Llama-3-8B-Instruct"
-    token = ""  # Replace with your Hugging Face token
+      # Replace with your Hugging Face token
     parameters = {
         "max_new_tokens": 5000,
         "temperature": 0.01,
